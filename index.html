@@ -11,143 +11,75 @@
 .trackbox{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:600px}.trackbox input{padding:12px;border:1px solid var(--line);border-radius:8px;width:100%;margin:10px 0}.trackresult{margin-top:12px;line-height:1.8;color:#24627b}
 @media(max-width:700px){.navlinks{width:100%;justify-content:center;order:3}.head{flex-wrap:wrap}}@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{margin:18px 12px}.head{padding:13px 4%}.search{width:30vw}}@media(max-width:520px){.head{flex-wrap:wrap}.brand{font-size:18px}.actions{width:100%}.search{flex:1;width:0}.hero{padding:30px 22px}.heroart{font-size:65px}.features{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:8px}.pic{height:112px;min-height:112px;flex-basis:112px;font-size:40px}.card h3{font-size:14px;min-height:40px;max-height:40px}}
 
-/* Responsive layout refinements */
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+/* Unified responsive layout */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{min-width:320px;overflow-x:hidden}
-img{max-width:100%}
 .hero,.wrap{width:calc(100% - 32px)}
-.hero{min-width:0}
-.heroart{min-width:0;display:flex;align-items:center;justify-content:center;flex:0 1 42%}
-.heroart img{max-width:100%;height:auto}
-.grid{align-items:stretch}
-.card{height:100%}
-@media (min-width:1200px){
-  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-}
-@media (min-width:701px) and (max-width:1199px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hero{padding:38px 5%}
-  .heroart img{width:min(34vw,320px)!important}
-}
-@media (max-width:700px){
-  .top{font-size:11px;padding:8px 10px}
-  .head{position:relative;padding:12px 16px;gap:10px}
-  .brand{font-size:19px}
-  .navlinks{order:3;width:100%;justify-content:center;gap:22px;padding-top:4px}
-  .actions{order:2;width:100%;gap:8px}
-  .search{width:0;min-width:0;flex:1;font-size:14px;padding:10px}
-  .cartbtn{white-space:nowrap;padding:10px 12px;font-size:13px}
-  .hero{margin:16px auto;padding:26px 20px;gap:12px;border-radius:15px}
-  .hero h1{font-size:clamp(22px,5.8vw,30px);line-height:1.4}
-  .hero p{font-size:13px;line-height:1.75}
-  .heroart{flex:0 1 34%}
-  .heroart img{width:100%!important;max-height:190px!important}
-  .wrap{margin:26px auto;padding:0 2px}
-  .sectionhead{align-items:flex-start;flex-wrap:wrap}
-  .sectionhead h2{font-size:20px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .card{padding:8px;border-radius:10px}
-  .pic{height:clamp(100px,29vw,145px);min-height:0;flex-basis:auto}
-  .card h3{font-size:14px;line-height:1.45}
-  .price{font-size:15px;margin:8px 0}
-  .add{font-size:12px;padding:10px 5px}
-  .filters{gap:6px}
-  .filter{padding:8px 11px;font-size:12px}
-  .features{gap:10px}
-  .feature{padding:15px}
-}
-@media (max-width:390px){
-  .hero{padding:22px 14px;gap:6px}
-  .heroart{flex-basis:30%}
-  .heroart img{max-height:145px!important}
-  .hero h1{font-size:22px}
-  .hero p{font-size:12px}
-  .grid{gap:7px}
-  .card{padding:6px}
-  .pic{height:105px;flex-basis:105px}
-  .card h3{font-size:13px}
-  .desc{font-size:10px}
-  .price{font-size:14px}
-}
-@media (max-width:340px){
-  .hero{display:block}
-  .heroart{display:none}
-  .navlinks{gap:14px;font-size:12px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
-
-
-/* Compact product cards */
-.grid{gap:10px}
-.card{padding:7px;border-radius:10px}
-.pic{height:105px;min-height:105px;flex-basis:105px;margin-bottom:6px}
-.card h3{font-size:13px;line-height:1.35;min-height:36px;max-height:36px;margin-bottom:4px}
-.desc{font-size:10px;line-height:1.4;height:28px;min-height:28px}
+.heroart{display:flex;align-items:center;justify-content:center;flex:0 1 40%;min-width:0}
+.heroart img{display:block;width:min(100%,360px)!important;height:auto;max-height:280px;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:stretch}
+.card{min-width:0;height:100%;padding:8px;border-radius:10px}
+.pic{width:100%;height:auto;min-height:0;flex:0 0 auto;aspect-ratio:1/1;margin:0 0 7px}
+.card h3{font-size:13px;line-height:1.4;min-height:36px;max-height:36px;margin:0 0 5px}
+.desc{font-size:10px;line-height:1.45;height:29px;min-height:29px}
 .price{font-size:15px;margin:7px 0}
-.add{padding:8px 5px;font-size:12px}
-@media (min-width:1200px){
- .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-}
-@media (min-width:701px) and (max-width:1199px){
- .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
- .pic{height:100px;min-height:100px;flex-basis:100px}
+.add{font-size:12px;padding:9px 5px}
+@media (min-width:701px) and (max-width:1100px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero{padding:38px 5%}
+ .heroart img{max-height:230px}
 }
 @media (max-width:700px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .card{padding:6px}
- .pic{height:95px;min-height:95px;flex-basis:95px}
- .card h3{font-size:12px;min-height:33px;max-height:33px}
- .price{font-size:14px}
+ .top{font-size:11px;padding:8px 10px}
+ .head{position:relative;display:flex;flex-wrap:wrap;padding:12px 16px;gap:10px}
+ .brand{font-size:18px}
+ .navlinks{order:3;width:100%;justify-content:center;gap:20px;padding-top:3px}
+ .actions{order:2;width:100%;gap:8px}
+ .search{width:0;min-width:0;flex:1;font-size:14px;padding:10px}
+ .cartbtn{white-space:nowrap;padding:10px 12px;font-size:13px}
+ .hero{margin:16px auto;padding:23px 17px;gap:10px;border-radius:15px}
+ .hero h1{font-size:clamp(20px,5vw,27px);line-height:1.4}
+ .hero p{font-size:12px;line-height:1.7;margin-bottom:12px}
+ .hero .tag{font-size:11px}
+ .heroart{flex-basis:34%}
+ .heroart img{max-height:160px}
+ .cta{font-size:12px;padding:10px 14px}
+ .wrap{margin:24px auto;padding:0 2px}
+ .sectionhead{align-items:flex-start;flex-wrap:wrap;gap:6px}
+ .sectionhead h2{font-size:19px}
+ .filters{gap:6px;margin:12px 0 16px}
+ .filter{font-size:11px;padding:7px 10px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .card{padding:6px;border-radius:8px}
+ .pic{aspect-ratio:1/1}
+ .card h3{font-size:11px;line-height:1.35;min-height:30px;max-height:30px}
+ .desc{font-size:9px;height:26px;min-height:26px}
+ .price{font-size:12px;margin:5px 0}
+ .price small{font-size:9px}
+ .add{font-size:10px;padding:7px 3px}
+ .features{grid-template-columns:1fr;gap:9px;margin:24px 0}
+ .feature{padding:14px}
+ .trackbox{padding:15px}
+ footer{padding:25px 16px;font-size:13px}
+ .drawer{width:min(420px,94vw);padding:16px}
 }
-@media (max-width:390px){
- .pic{height:85px;min-height:85px;flex-basis:85px}
- .add{font-size:11px;padding:7px 3px}
-}
-
-
-/* Five square product tiles on phones */
-@media (max-width:700px){
-  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-  .card{
-    aspect-ratio:1 / 1;
-    min-width:0;
-    min-height:0;
-    height:auto;
-    padding:4px;
-    border-radius:7px;
-    justify-content:space-between;
-  }
-  .pic{
-    width:100%;
-    height:auto;
-    min-height:0;
-    flex:0 0 auto;
-    aspect-ratio:1 / 1;
-    margin:0 0 3px;
-    border-radius:5px;
-    font-size:18px;
-  }
-  .card h3{
-    font-size:clamp(7px,2.1vw,10px);
-    line-height:1.25;
-    min-height:0;
-    max-height:2.5em;
-    margin:0 0 2px;
-    overflow:hidden;
-  }
-  .desc,.more-desc,.cat{display:none!important}
-  .price{font-size:clamp(7px,2vw,10px);line-height:1.2;margin:2px 0}
-  .price small{display:none}
-  .add{font-size:clamp(6px,1.8vw,9px);line-height:1.15;padding:4px 1px;border-radius:5px;white-space:normal}
+@media (min-width:480px) and (max-width:700px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:380px){
-  .grid{gap:3px}
-  .card{padding:3px}
-  .card h3{font-size:7px}
-  .price{font-size:7px}
-  .add{font-size:6px;padding:3px 0}
+ .hero{padding:19px 12px;gap:5px}
+ .heroart{flex-basis:30%}
+ .heroart img{max-height:125px}
+ .hero h1{font-size:19px}
+ .hero p{font-size:11px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .card{padding:5px}
+ .card h3{font-size:10px}
+ .price{font-size:11px}
+ .add{font-size:9px;padding:6px 2px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
 </style>
