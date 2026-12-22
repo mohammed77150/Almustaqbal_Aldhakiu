@@ -17,7 +17,7 @@
 </nav></aside><main class="main">
 <div id="globalMessage" class="notice hidden"></div>
 <section id="home" class="view active"><div class="headrow"><div><h1>نظرة عامة</h1><div class="sub">بيانات مباشرة من قاعدة بيانات المتجر.</div></div><button class="btn" id="refreshBtn">تحديث البيانات</button></div><div class="cards"><div class="card"><span>إجمالي الطلبات</span><b id="statOrders">—</b></div><div class="card"><span>طلبات جديدة</span><b id="statNew">—</b></div><div class="card"><span>المنتجات النشطة</span><b id="statProducts">—</b></div><div class="card"><span>إجمالي المبيعات (ر.ي)</span><b id="statSales">—</b></div></div><div class="panel"><h2>أحدث الطلبات</h2><div id="recentOrders" class="empty">جارٍ التحميل…</div></div></section>
-<section id="products" class="view"><div class="headrow"><div><h1>إدارة المنتجات</h1><div class="sub">المنتجات التي تحفظ هنا تظهر في قاعدة بيانات المتجر.</div></div></div><div class="panel"><h2 id="productFormTitle">إضافة منتج جديد</h2><form id="productForm"><input id="editProductId" type="hidden"><div class="formgrid"><label class="field">اسم المنتج *<input id="pName" required maxlength="150"></label><label class="field">السعر بالريال اليمني *<input id="pPrice" type="number" min="0" step="1" required></label><label class="field">التصنيف<select id="pCategory"><option value="">بدون تصنيف</option></select></label><label class="field">الكمية المتوفرة<input id="pQty" type="number" min="0" step="1" value="0" required></label><label class="field">صورة المنتج<input id="pImage" type="file" accept="image/*"></label><label class="field">حالة المنتج<select id="pActive"><option value="true">ظاهر للزبائن</option><option value="false">مخفي</option></select></label><label class="field" style="grid-column:1/-1">وصف المنتج<textarea id="pDesc"></textarea></label></div><p id="currentImage" class="hint"></p><button class="btn" type="submit">حفظ المنتج</button> <button class="btn light hidden" id="cancelEdit" type="button">إلغاء التعديل</button></form></div><div class="panel"><h2>قائمة المنتجات</h2><div id="productList" class="empty">جارٍ التحميل…</div></div></section>
+<section id="products" class="view"><div class="headrow"><div><h1>إدارة المنتجات</h1><div class="sub">المنتجات التي تحفظ هنا تظهر في قاعدة بيانات المتجر.</div></div></div><div class="panel"><h2 id="productFormTitle">إضافة منتج جديد</h2><form id="productForm"><input id="editProductId" type="hidden"><div class="formgrid"><label class="field">اسم المنتج *<input id="pName" required maxlength="150"></label><label class="field">السعر بالريال اليمني *<input id="pPrice" type="number" min="0" step="1" required></label><label class="field">التصنيف<select id="pCategory"><option value="">بدون تصنيف</option></select></label><label class="field">الكمية المتوفرة<input id="pQty" type="number" min="0" step="1" value="0" required></label><label class="field">صورة المنتج<input id="pImage" type="file" accept="image/*"></label><div style="grid-column:1/-1"><button class="btn light" id="generateAiBtn" type="button">✨ توليد اسم ووصف من الصورة</button><span id="aiStatus" class="hint" style="margin-right:10px">اختر صورة ثم اضغط لتوليد الاسم والوصف تلقائياً.</span></div><label class="field">حالة المنتج<select id="pActive"><option value="true">ظاهر للزبائن</option><option value="false">مخفي</option></select></label><label class="field" style="grid-column:1/-1">وصف المنتج<textarea id="pDesc"></textarea></label></div><p id="currentImage" class="hint"></p><button class="btn" type="submit">حفظ المنتج</button> <button class="btn light hidden" id="cancelEdit" type="button">إلغاء التعديل</button></form></div><div class="panel"><h2>قائمة المنتجات</h2><div id="productList" class="empty">جارٍ التحميل…</div></div></section>
 <section id="orders" class="view"><div class="headrow"><div><h1>طلبات الزبائن</h1><div class="sub">عرض بيانات الطلب وتحديث حالة التجهيز والتوصيل.</div></div><button class="btn light" id="ordersRefresh">تحديث</button></div><div class="panel"><div id="ordersList" class="empty">جارٍ التحميل…</div></div></section>
 <section id="categories" class="view"><h1>التصنيفات</h1><div class="panel"><form id="categoryForm" class="formgrid"><label class="field">اسم التصنيف *<input id="categoryName" required></label><label class="field">ترتيب العرض<input id="categorySort" type="number" value="0"></label><div><button class="btn" type="submit">إضافة التصنيف</button></div></form></div><div class="panel"><div id="categoryList" class="empty">جارٍ التحميل…</div></div></section>
 <section id="customers" class="view"><h1>العملاء</h1><div class="panel"><div id="customersList" class="empty">جارٍ التحميل…</div></div></section>
@@ -54,6 +54,31 @@ function renderProducts(){const box=$('productList');if(!products.length){box.cl
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('editProductId').value=p.id;$('pName').value=p.name;$('pPrice').value=p.price_yer;$('pCategory').value=p.category_id||'';$('pQty').value=p.stock_quantity;$('pDesc').value=p.description||'';$('pActive').value=String(p.is_active);$('currentImage').textContent=p.image_url?'الصورة الحالية محفوظة. اختر صورة جديدة لاستبدالها.':'';$('productFormTitle').textContent='تعديل المنتج';$('cancelEdit').classList.remove('hidden');show('products');window.scrollTo({top:0,behavior:'smooth'});}
 $('cancelEdit').onclick=resetProductForm;
 function resetProductForm(){$('productForm').reset();$('editProductId').value='';$('pQty').value=0;$('pActive').value='true';$('currentImage').textContent='';$('productFormTitle').textContent='إضافة منتج جديد';$('cancelEdit').classList.add('hidden');}
+async function generateProductTextFromImage(){
+ const file=$('pImage').files[0];
+ if(!file){msg($('globalMessage'),'اختر صورة المنتج أولاً.','error');return;}
+ const btn=$('generateAiBtn');btn.disabled=true;btn.textContent='جارٍ تحليل الصورة…';$('aiStatus').textContent='يرجى الانتظار، قد يستغرق التحليل عدة ثوانٍ.';
+ try{
+  if(file.size>15*1024*1024)throw new Error('حجم الصورة الأصلية يجب ألا يتجاوز 15 ميجابايت.');
+  const compressed=await compressProductImage(file);
+  const bytes=new Uint8Array(await compressed.arrayBuffer());
+  let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+  const base64=btoa(binary);
+  const {data:{session}}=await client.auth.getSession();
+  if(!session)throw new Error('انتهت جلسة الدخول. سجّل الدخول مجدداً.');
+  const {data,error}=await client.functions.invoke('generate-product-content',{body:{imageBase64:base64,mimeType:compressed.type}});
+  if(error)throw error;
+  if(!data?.name||!data?.description)throw new Error(data?.error||'لم يصل اسم ووصف صالحان من خدمة الذكاء الاصطناعي.');
+  $('pName').value=data.name;$('pDesc').value=data.description;
+  $('aiStatus').textContent='تم توليد الاسم والوصف. راجعهما وعدّلهما قبل الحفظ.';
+  msg($('globalMessage'),'تم إنشاء اسم ووصف مقترحين بنجاح. تأكد من صحة المعلومات قبل حفظ المنتج.','success');
+ }catch(err){
+  $('aiStatus').textContent='تعذر التوليد؛ يمكنك إدخال الاسم والوصف يدوياً.';
+  msg($('globalMessage'),'تعذر توليد المحتوى: '+(err.message||'خطأ غير معروف'),'error');
+ }finally{btn.disabled=false;btn.textContent='✨ توليد اسم ووصف من الصورة';}
+}
+$('generateAiBtn').addEventListener('click',generateProductTextFromImage);
+$('pImage').addEventListener('change',()=>{$('aiStatus').textContent=$('pImage').files[0]?'تم اختيار الصورة. اضغط زر توليد الاسم والوصف.':'اختر صورة ثم اضغط لتوليد الاسم والوصف تلقائياً.';});
 async function compressProductImage(file){
  if(!file.type.startsWith('image/')) throw new Error('الملف المختار ليس صورة.');
  let bitmap;
