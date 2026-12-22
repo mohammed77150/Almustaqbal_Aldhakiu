@@ -78,6 +78,34 @@ img{max-width:100%}
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
+
+/* Compact product cards */
+.grid{gap:10px}
+.card{padding:7px;border-radius:10px}
+.pic{height:105px;min-height:105px;flex-basis:105px;margin-bottom:6px}
+.card h3{font-size:13px;line-height:1.35;min-height:36px;max-height:36px;margin-bottom:4px}
+.desc{font-size:10px;line-height:1.4;height:28px;min-height:28px}
+.price{font-size:15px;margin:7px 0}
+.add{padding:8px 5px;font-size:12px}
+@media (min-width:1200px){
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+}
+@media (min-width:701px) and (max-width:1199px){
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pic{height:100px;min-height:100px;flex-basis:100px}
+}
+@media (max-width:700px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .card{padding:6px}
+ .pic{height:95px;min-height:95px;flex-basis:95px}
+ .card h3{font-size:12px;min-height:33px;max-height:33px}
+ .price{font-size:14px}
+}
+@media (max-width:390px){
+ .pic{height:85px;min-height:85px;flex-basis:85px}
+ .add{font-size:11px;padding:7px 3px}
+}
+
 </style>
 </head>
 <body>
